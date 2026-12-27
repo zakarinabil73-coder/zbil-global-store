@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zbil Global Store</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{font-family:sans-serif;margin:0;padding:20px;background:#f6f6f6}
 h1{text-align:center}
@@ -17,25 +16,20 @@ button{background:#111;color:#fff;border:0;border-radius:8px;padding:12px;width:
 <h1>Zbil Global Store</h1>
 <div id="produits">Chargement...</div>
 <script>
-const supabase = window.supabase.createClient(
-  'https://jcpsrfuahlofgbdoeuro.supabase.co',
-  'sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV'
-);
+const CLE = 'sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
 async function charger(){
-  const {data, error} = await supabase
-    .from('products')
-    .select('id, name_fr, description_fr, price, currency, image_url')
-    .eq('is_active', true);
   const zone = document.getElementById('produits');
-  if(error){ zone.textContent = 'Erreur : ' + error.message; return; }
-  if(!data.length){ zone.textContent = 'Aucun produit.'; return; }
-  zone.innerHTML = data.map(p => `
-    <div class="carte">
-      <h2>${p.name_fr}</h2>
-      <p>${p.description_fr || ''}</p>
-      <p class="prix">${p.price} ${p.currency}</p>
-      <button>Acheter</button>
-    </div>`).join('');
+  try{
+    const r = await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price,currency,image_url&is_active=eq.true', {
+      headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}
+    });
+    const data = await r.json();
+    if(!r.ok){ zone.textContent = 'Erreur ' + r.status + ' : ' + JSON.stringify(data); return; }
+    if(!data.length){ zone.textContent = 'Aucun produit.'; return; }
+    zone.innerHTML = data.map(p =>
+      '<div class="carte"><h2>'+p.name_fr+'</h2><p>'+(p.description_fr||'')+'</p><p class="prix">'+p.price+' '+p.currency+'</p><button>Acheter</button></div>'
+    ).join('');
+  }catch(e){ zone.textContent = 'Erreur réseau : ' + e.message; }
 }
 charger();
 </script>
