@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zbil Global Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:sans-serif;margin:0;padding:20px;background:#f6f6f6}
+h1{text-align:center}
+.carte{background:#fff;border-radius:12px;padding:16px;margin:12px auto;max-width:400px;box-shadow:0 2px 8px #0002}
+.prix{font-weight:bold;font-size:20px}
+button{background:#111;color:#fff;border:0;border-radius:8px;padding:12px;width:100%;font-size:16px}
+</style>
+</head>
+<body>
+<h1>Zbil Global Store</h1>
+<div id="produits">Chargement...</div>
+<script>
+const supabase = window.supabase.createClient(
+  'https://jcpsrfuahlofgbdoeuro.supabase.co',
+  'sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV'
+);
+async function charger(){
+  const {data, error} = await supabase
+    .from('products')
+    .select('id, name_fr, description_fr, price, currency, image_url')
+    .eq('is_active', true);
+  const zone = document.getElementById('produits');
+  if(error){ zone.textContent = 'Erreur : ' + error.message; return; }
+  if(!data.length){ zone.textContent = 'Aucun produit.'; return; }
+  zone.innerHTML = data.map(p => `
+    <div class="carte">
+      <h2>${p.name_fr}</h2>
+      <p>${p.description_fr || ''}</p>
+      <p class="prix">${p.price} ${p.currency}</p>
+      <button>Acheter</button>
+    </div>`).join('');
+}
+charger();
+</script>
+</body>
+</html>
