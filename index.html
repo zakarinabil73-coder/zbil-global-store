@@ -190,6 +190,7 @@ zone.innerHTML=html+blocActions(x);
 }
 grille(DEPTS);
   const _o=ouvrir;ouvrir=async function(id){await _o(id);if(id!=='commerce')return;const z=document.getElementById('d-contenu');const P=[['Parfum bleu','received_1183834214609623.jpeg'],['Parfum noir','received_1857684688842566.jpeg'],['Lait Naomi','received_1476486204644499.jpeg']];z.innerHTML=P.map(p=>'<article class="carte"><img src="'+p[1]+'"><span class="badge">Beauté</span><h3>'+p[0]+'</h3><p class="prix demande">Prix sur demande</p><a class="bouton" href="https://wa.me/2290157759891?text='+encodeURIComponent('Bonjour ZBIL GLOBAL, je suis intéressé par : '+p[0])+'">Commander sur WhatsApp</a></article>').join('')+z.innerHTML;};
+  const _o2=ouvrir;ouvrir=async function(id){await _o2(id);if(id!=='commerce')return;const c=document.querySelectorAll('#d-contenu .carte');const N=[['Parfum BOZZS Blue 50ml','2 200 FCFA'],['Parfum BOZZS Black 50ml','2 200 FCFA'],['Lait corporel Naomi Whitening','1 200 FCFA']];N.forEach((n,i)=>{c[i].querySelector('h3').textContent=n[0];const p=c[i].querySelector('.prix');p.textContent=n[1];p.classList.remove('demande');});};
 </script>
 </body>
 </html>
