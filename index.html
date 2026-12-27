@@ -8,8 +8,8 @@
 body{font-family:sans-serif;margin:0;padding:20px;background:#f6f6f6}
 h1{text-align:center}
 .carte{background:#fff;border-radius:12px;padding:16px;margin:12px auto;max-width:400px;box-shadow:0 2px 8px #0002}
-.prix{font-weight:bold;font-size:20px}
-button{background:#111;color:#fff;border:0;border-radius:8px;padding:12px;width:100%;font-size:16px}
+.prix{font-weight:bold;font-size:22px}
+a.bouton{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;border-radius:8px;padding:14px;font-size:17px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -17,6 +17,7 @@ button{background:#111;color:#fff;border:0;border-radius:8px;padding:12px;width:
 <div id="produits">Chargement...</div>
 <script>
 const CLE = 'sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
+const WHATSAPP = '2290157759891';
 async function charger(){
   const zone = document.getElementById('produits');
   try{
@@ -26,9 +27,11 @@ async function charger(){
     const data = await r.json();
     if(!r.ok){ zone.textContent = 'Erreur ' + r.status + ' : ' + JSON.stringify(data); return; }
     if(!data.length){ zone.textContent = 'Aucun produit.'; return; }
-    zone.innerHTML = data.map(p =>
-      '<div class="carte"><h2>'+p.name_fr+'</h2><p>'+(p.description_fr||'')+'</p><p class="prix">'+p.price+' '+p.currency+'</p><button>Acheter</button></div>'
-    ).join('');
+    zone.innerHTML = data.map(p => {
+      const prix = Number(p.price).toLocaleString('fr-FR') + ' FCFA';
+      const msg = encodeURIComponent('Bonjour, je veux acheter : ' + p.name_fr + ' (' + prix + ')');
+      return '<div class="carte"><h2>'+p.name_fr+'</h2><p>'+(p.description_fr||'')+'</p><p class="prix">'+prix+'</p><a class="bouton" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">Acheter sur WhatsApp</a></div>';
+    }).join('');
   }catch(e){ zone.textContent = 'Erreur réseau : ' + e.message; }
 }
 charger();
