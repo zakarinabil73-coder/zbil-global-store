@@ -50,9 +50,11 @@ h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:27px;margin:6px 
 .desc{color:#4b5563;line-height:1.6}
 .prix{font-size:28px;color:#0a2540;font-weight:bold}
 .prix span{color:#b8912a;font-size:16px}
-a.bouton{display:block;text-align:center;text-decoration:none;background:#0a2540;color:#fff;border-radius:10px;padding:15px;font-weight:bold;letter-spacing:1px}
+a.bouton{display:block;text-align:center;text-decoration:none;background:#0a2540;color:#fff;border-radius:10px;padding:15px;font-weight:bold;letter-spacing:1px;margin-top:10px}
 a.bouton.or{background:#c9a227;color:#0a2540}
-.vide{text-align:center;padding:36px 20px;color:#6b7280;line-height:1.7}
+a.bouton.contour{background:#fff;color:#0a2540;border:1px solid #0a2540}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#eef3fa;color:#0a2540;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:bold}
 footer{text-align:center;color:#6b7280;padding:26px 16px;font-size:13px;line-height:1.8}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;z-index:10}
 nav a{flex:1;text-align:center;padding:9px 2px 7px;text-decoration:none;color:#6b7280;font-size:11px}
@@ -130,14 +132,14 @@ immobilier:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 
 partenariats:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.8"/><path d="M2.5 20c.8-3.4 2.8-5 5.5-5s4.7 1.6 5.5 5M15.5 15.4c2.9-.4 5.2 1.2 6 4.6"/></svg>'
 };
 const DEPTS=[
-{n:'01',t:'Commerce physique',d:'Produits, distribution et vente de biens à l\u2019international.',id:'commerce',action:'Commander'},
-{n:'02',t:'Produits digitaux',d:'Solutions numériques, contenus et services en ligne.',id:'digital',action:'Acheter'},
-{n:'03',t:'Formations professionnelles',d:'Parcours certifiants pour monter en compétences.',id:'formations',action:'S\u2019inscrire'},
-{n:'04',t:'Services professionnels',d:'Conseil, accompagnement et expertise pour entreprises.',id:'services',action:'Demander un devis'},
-{n:'05',t:'Agriculture et agrobusiness',d:'Production, transformation et valorisation agricole.',id:'agriculture',action:'Demander un prix'},
-{n:'06',t:'Importation et exportation',d:'Logistique et échanges commerciaux transfrontaliers.',id:'import-export',action:'Demander un devis'},
-{n:'07',t:'Immobilier',d:'Investissement, gestion et développement immobilier.',id:'immobilier',action:'Visiter'},
-{n:'08',t:'Opportunités et partenariats',d:'Collaborations, réseau et projets d\u2019avenir.',id:'partenariats',action:'En discuter'}
+{n:'01',t:'Commerce physique',d:'Produits, distribution et vente de biens à l\u2019international.',id:'commerce',action:'Commander',cats:['Électronique','Mode et textile','Maison','Beauté','Alimentation','Gros et détail'],actions:[['Je cherche un produit','Bonjour ZBIL GLOBAL (Commerce physique), je cherche ce produit : '],['Je veux vendre mes produits','Bonjour ZBIL GLOBAL (Commerce physique), je veux vendre mes produits sur votre plateforme. Voici ce que je propose : ']]},
+{n:'02',t:'Produits digitaux',d:'Solutions numériques, contenus et services en ligne.',id:'digital',action:'Acheter',cats:['E-books','Modèles et documents','Logiciels','Ressources business'],actions:[['Je cherche un produit digital','Bonjour ZBIL GLOBAL (Produits digitaux), je cherche : '],['Je veux vendre un produit digital','Bonjour ZBIL GLOBAL (Produits digitaux), je veux vendre mon produit digital : ']]},
+{n:'03',t:'Formations professionnelles',d:'Parcours certifiants pour monter en compétences.',id:'formations',action:'S\u2019inscrire',cats:['Élevage','Business','Numérique','Commerce'],actions:[['Je cherche une formation','Bonjour ZBIL GLOBAL (Formations), je cherche une formation en : '],['Je veux proposer une formation','Bonjour ZBIL GLOBAL (Formations), je veux proposer ma formation : ']]},
+{n:'04',t:'Services professionnels',d:'Conseil, accompagnement et expertise pour entreprises.',id:'services',action:'Demander un devis',cats:['Création de site','Design','Publicité','Conseil business','Informatique'],actions:[['Demander un devis','Bonjour ZBIL GLOBAL (Services), je veux un devis pour : '],['Je suis prestataire','Bonjour ZBIL GLOBAL (Services), je suis prestataire en : ']]},
+{n:'05',t:'Agriculture et agrobusiness',d:'Production, transformation et valorisation agricole.',id:'agriculture',action:'Demander un prix',cats:['Élevage','Cultures','Produits transformés','Intrants','Équipements'],actions:[['Je veux acheter','Bonjour ZBIL GLOBAL (Agrobusiness), je veux acheter : '],['Je veux vendre ma production','Bonjour ZBIL GLOBAL (Agrobusiness), je veux vendre : ']]},
+{n:'06',t:'Importation et exportation',d:'Logistique et échanges commerciaux transfrontaliers.',id:'import-export',action:'Demander un devis',cats:['Importation','Exportation','Sourcing fournisseur','Transport et logistique'],actions:[['Demander une cotation','Bonjour ZBIL GLOBAL (Import-export), je veux une cotation pour : '],['Je suis fournisseur','Bonjour ZBIL GLOBAL (Import-export), je suis fournisseur de : ']]},
+{n:'07',t:'Immobilier',d:'Investissement, gestion et développement immobilier.',id:'immobilier',action:'Visiter',cats:['Vente','Location','Terrains','Locaux commerciaux'],actions:[['Je cherche un bien','Bonjour ZBIL GLOBAL (Immobilier), je cherche : '],['Je veux proposer un bien','Bonjour ZBIL GLOBAL (Immobilier), je veux proposer un bien : ']]},
+{n:'08',t:'Opportunités et partenariats',d:'Collaborations, réseau et projets d\u2019avenir.',id:'partenariats',action:'En discuter',cats:['Partenariat commercial','Distribution','Investissement','Collaboration'],actions:[['Proposer un partenariat','Bonjour ZBIL GLOBAL (Partenariats), je propose : '],['Je cherche un partenaire','Bonjour ZBIL GLOBAL (Partenariats), je cherche un partenaire pour : ']]}
 ];
 const CLE='sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
 function grille(liste){
@@ -154,6 +156,9 @@ document.getElementById('vue-dept').classList.add('cache');
 document.getElementById('vue-accueil').classList.remove('cache');
 window.scrollTo(0,0);
 }
+function blocActions(x){
+return '<div class="carte"><span class="badge">Département ouvert</span><h3>Catégories</h3><div class="chips">'+x.cats.map(c=>'<span class="chip">'+c+'</span>').join('')+'</div><p class="desc">Faites votre demande directement, notre équipe vous répond sur WhatsApp.</p>'+x.actions.map((a,i)=>'<a class="bouton '+(i===0?'or':'contour')+'" href="https://wa.me/2290157759891?text='+encodeURIComponent(a[1])+'">'+a[0]+'</a>').join('')+'</div>';
+}
 async function ouvrir(id){
 const x=DEPTS.find(d=>d.id===id);
 document.getElementById('vue-accueil').classList.add('cache');
@@ -167,17 +172,13 @@ zone.innerHTML='Chargement du catalogue...';
 try{
 const r=await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price,image_url&is_active=eq.true&department=eq.'+id,{headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}});
 const data=await r.json();
-if(!data.length){
-const msg=encodeURIComponent('Bonjour ZBIL GLOBAL, je suis intéressé par le département : '+x.t);
-zone.innerHTML='<div class="carte vide"><h3>Ouverture prochaine</h3><p>Ce département est en préparation.<br>Écrivez-nous pour être informé en premier ou proposer une offre.</p><br><a class="bouton or" href="https://wa.me/2290157759891?text='+msg+'">Nous contacter sur WhatsApp</a></div>';
-return;
-}
-zone.innerHTML=data.map(p=>{
+let html=data.map(p=>{
 const prix=Number(p.price).toLocaleString('fr-FR');
 const msg=encodeURIComponent('Bonjour ZBIL GLOBAL ('+x.t+'), je suis intéressé par : '+p.name_fr+' ('+prix+' FCFA)');
 return '<article class="carte"><span class="badge">'+x.t+'</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix">'+prix+' <span>FCFA</span></p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">'+x.action+' sur WhatsApp</a></article>';
 }).join('');
-}catch(e){zone.textContent='Erreur réseau, réessayez.';}
+zone.innerHTML=html+blocActions(x);
+}catch(e){zone.innerHTML=blocActions(x);}
 }
 grille(DEPTS);
 </script>
