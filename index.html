@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZBIL GLOBAL | International Business Platform</title>
 <style>
+  .carte img{width:100%;height:340px;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:14px}
 *{box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f7f8fa;color:#14213d;padding-bottom:72px}
 header{background:#fff;padding:14px 18px 12px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
@@ -188,6 +189,7 @@ zone.innerHTML=html+blocActions(x);
 }catch(e){zone.innerHTML=blocActions(x);}
 }
 grille(DEPTS);
+  const _o=ouvrir;ouvrir=async function(id){await _o(id);if(id!=='commerce')return;const z=document.getElementById('d-contenu');const P=[['Parfum bleu','received_1183834214609623.jpeg'],['Parfum noir','received_1857684688842566.jpeg'],['Lait Naomi','received_1476486204644499.jpeg']];z.innerHTML=P.map(p=>'<article class="carte"><img src="'+p[1]+'"><span class="badge">Beauté</span><h3>'+p[0]+'</h3><p class="prix demande">Prix sur demande</p><a class="bouton" href="https://wa.me/2290157759891?text='+encodeURIComponent('Bonjour ZBIL GLOBAL, je suis intéressé par : '+p[0])+'">Commander sur WhatsApp</a></article>').join('')+z.innerHTML;};
 </script>
 </body>
 </html>
