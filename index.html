@@ -50,6 +50,7 @@ h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:27px;margin:6px 
 .desc{color:#4b5563;line-height:1.6}
 .prix{font-size:28px;color:#0a2540;font-weight:bold}
 .prix span{color:#b8912a;font-size:16px}
+.prix.demande{font-size:20px;color:#b8912a}
 a.bouton{display:block;text-align:center;text-decoration:none;background:#0a2540;color:#fff;border-radius:10px;padding:15px;font-weight:bold;letter-spacing:1px;margin-top:10px}
 a.bouton.or{background:#c9a227;color:#0a2540}
 a.bouton.contour{background:#fff;color:#0a2540;border:1px solid #0a2540}
@@ -94,6 +95,11 @@ nav a.actif{color:#0a2540;font-weight:bold}
 <h3>Un écosystème, huit expertises</h3>
 <p>ZBIL GLOBAL connecte les talents, les entreprises et les opportunités.</p>
 <button class="btn-or" onclick="ouvrir('partenariats')">En savoir plus →</button>
+</div>
+<div class="carte" style="margin-top:14px">
+<span class="badge">Paiement</span>
+<h3>Mobile Money accepté</h3>
+<p class="desc">MTN Mobile Money et Moov Money. Après votre commande sur WhatsApp, vous recevez les instructions de paiement et votre confirmation.</p>
 </div>
 </main>
 </div>
@@ -157,7 +163,7 @@ document.getElementById('vue-accueil').classList.remove('cache');
 window.scrollTo(0,0);
 }
 function blocActions(x){
-return '<div class="carte"><span class="badge">Département ouvert</span><h3>Catégories</h3><div class="chips">'+x.cats.map(c=>'<span class="chip">'+c+'</span>').join('')+'</div><p class="desc">Faites votre demande directement, notre équipe vous répond sur WhatsApp.</p>'+x.actions.map((a,i)=>'<a class="bouton '+(i===0?'or':'contour')+'" href="https://wa.me/2290157759891?text='+encodeURIComponent(a[1])+'">'+a[0]+'</a>').join('')+'</div>';
+return '<div class="carte"><span class="badge">Département ouvert</span><h3>Catégories</h3><div class="chips">'+x.cats.map(c=>'<span class="chip">'+c+'</span>').join('')+'</div><p class="desc">Faites votre demande directement, notre équipe vous répond sur WhatsApp. Paiement Mobile Money accepté.</p>'+x.actions.map((a,i)=>'<a class="bouton '+(i===0?'or':'contour')+'" href="https://wa.me/2290157759891?text='+encodeURIComponent(a[1])+'">'+a[0]+'</a>').join('')+'</div>';
 }
 async function ouvrir(id){
 const x=DEPTS.find(d=>d.id===id);
@@ -173,9 +179,10 @@ try{
 const r=await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price,image_url&is_active=eq.true&department=eq.'+id,{headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}});
 const data=await r.json();
 let html=data.map(p=>{
-const prix=Number(p.price).toLocaleString('fr-FR');
-const msg=encodeURIComponent('Bonjour ZBIL GLOBAL ('+x.t+'), je suis intéressé par : '+p.name_fr+' ('+prix+' FCFA)');
-return '<article class="carte"><span class="badge">'+x.t+'</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix">'+prix+' <span>FCFA</span></p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">'+x.action+' sur WhatsApp</a></article>';
+const n=Number(p.price);
+const prix=n>0?n.toLocaleString('fr-FR')+' FCFA':'Prix sur demande';
+const msg=encodeURIComponent('Bonjour ZBIL GLOBAL ('+x.t+'), je suis intéressé par : '+p.name_fr+' ('+prix+')');
+return '<article class="carte"><span class="badge">'+x.t+'</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix'+(n>0?'':' demande')+'">'+prix+'</p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">'+x.action+' sur WhatsApp</a></article>';
 }).join('');
 zone.innerHTML=html+blocActions(x);
 }catch(e){zone.innerHTML=blocActions(x);}
