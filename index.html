@@ -5,34 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zbil Global Store</title>
 <style>
-body{font-family:sans-serif;margin:0;padding:20px;background:#f6f6f6}
-h1{text-align:center}
-.carte{background:#fff;border-radius:12px;padding:16px;margin:12px auto;max-width:400px;box-shadow:0 2px 8px #0002}
-.prix{font-weight:bold;font-size:22px}
-a.bouton{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;border-radius:8px;padding:14px;font-size:17px;font-weight:bold}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#fff8ec;color:#1c2a1c}
+header{background:#14532d;color:#fff;padding:16px;text-align:center;font-size:22px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#14532d,#22c55e);color:#fff;text-align:center;padding:38px 20px}
+.hero .emoji{font-size:64px}
+.hero h1{margin:10px 0 6px;font-size:30px}
+.hero p{margin:0;opacity:.92}
+main{padding:20px 16px 40px}
+.carte{background:#fff;border-radius:20px;padding:22px;margin:0 auto;max-width:430px;box-shadow:0 8px 28px #0002}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:bold}
+.carte h2{font-size:25px;line-height:1.25;margin:14px 0 10px}
+.desc{color:#4b5563;line-height:1.55}
+.avantages{list-style:none;padding:0;margin:18px 0;line-height:2}
+.prix{font-size:32px;font-weight:bold;color:#14532d;margin:16px 0}
+a.bouton{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;border-radius:14px;padding:16px;font-size:18px;font-weight:bold;box-shadow:0 6px 16px #25d36655}
+.note{text-align:center;color:#6b7280;font-size:14px;margin-top:12px}
+footer{text-align:center;color:#6b7280;padding:24px;font-size:14px}
 </style>
 </head>
 <body>
-<h1>Zbil Global Store</h1>
-<div id="produits">Chargement...</div>
+<header>🛒 Zbil Global Store</header>
+<section class="hero">
+<div class="emoji">🐔</div>
+<h1>Réussis ton élevage</h1>
+<p>Des guides pratiques, simples et rentables</p>
+</section>
+<main><div id="produits">Chargement...</div></main>
+<footer>© Zbil Global Store<br>Commande rapide sur WhatsApp</footer>
 <script>
-const CLE = 'sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
-const WHATSAPP = '2290157759891';
+const CLE='sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
+const WHATSAPP='2290157759891';
 async function charger(){
-  const zone = document.getElementById('produits');
-  try{
-    const r = await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price,currency,image_url&is_active=eq.true', {
-      headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}
-    });
-    const data = await r.json();
-    if(!r.ok){ zone.textContent = 'Erreur ' + r.status + ' : ' + JSON.stringify(data); return; }
-    if(!data.length){ zone.textContent = 'Aucun produit.'; return; }
-    zone.innerHTML = data.map(p => {
-      const prix = Number(p.price).toLocaleString('fr-FR') + ' FCFA';
-      const msg = encodeURIComponent('Bonjour, je veux acheter : ' + p.name_fr + ' (' + prix + ')');
-      return '<div class="carte"><h2>'+p.name_fr+'</h2><p>'+(p.description_fr||'')+'</p><p class="prix">'+prix+'</p><a class="bouton" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">Acheter sur WhatsApp</a></div>';
-    }).join('');
-  }catch(e){ zone.textContent = 'Erreur réseau : ' + e.message; }
+const zone=document.getElementById('produits');
+try{
+const r=await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price&is_active=eq.true',{headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}});
+const data=await r.json();
+if(!r.ok){zone.textContent='Erreur '+r.status;return;}
+zone.innerHTML=data.map(p=>{
+const prix=Number(p.price).toLocaleString('fr-FR')+' FCFA';
+const msg=encodeURIComponent('Bonjour, je veux acheter : '+p.name_fr+' ('+prix+')');
+return '<article class="carte"><span class="badge">📘 Guide pratique</span><h2>'+p.name_fr+'</h2><p class="desc">'+(p.description_fr||'')+'</p><ul class="avantages"><li>✅ Choisir la bonne race</li><li>✅ Construire son poulailler</li><li>✅ Alimentation et maladies</li><li>✅ Ponte et vente rentable</li></ul><p class="prix">'+prix+'</p><a class="bouton" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">💬 Acheter sur WhatsApp</a><p class="note">Paiement et envoi du guide convenus sur WhatsApp</p></article>';
+}).join('');
+}catch(e){zone.textContent='Erreur réseau : '+e.message;}
 }
 charger();
 </script>
