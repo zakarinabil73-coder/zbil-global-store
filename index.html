@@ -3,51 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zbil Global Store</title>
+<title>ZBIL DIGITAL</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:#fff8ec;color:#1c2a1c}
-header{background:#14532d;color:#fff;padding:16px;text-align:center;font-size:22px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#14532d,#22c55e);color:#fff;text-align:center;padding:38px 20px}
-.hero .emoji{font-size:64px}
-.hero h1{margin:10px 0 6px;font-size:30px}
-.hero p{margin:0;opacity:.92}
-main{padding:20px 16px 40px}
-.carte{background:#fff;border-radius:20px;padding:22px;margin:0 auto;max-width:430px;box-shadow:0 8px 28px #0002}
-.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:bold}
-.carte h2{font-size:25px;line-height:1.25;margin:14px 0 10px}
-.desc{color:#4b5563;line-height:1.55}
-.avantages{list-style:none;padding:0;margin:18px 0;line-height:2}
-.prix{font-size:32px;font-weight:bold;color:#14532d;margin:16px 0}
-a.bouton{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;border-radius:14px;padding:16px;font-size:18px;font-weight:bold;box-shadow:0 6px 16px #25d36655}
-.note{text-align:center;color:#6b7280;font-size:14px;margin-top:12px}
-footer{text-align:center;color:#6b7280;padding:24px;font-size:14px}
+body{font-family:Arial,sans-serif;margin:0;background:#f3f4f6;color:#111827;padding-bottom:76px}
+header{background:#0b2a5b;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#f97316}
+.slogan{font-size:12px;opacity:.85;letter-spacing:1px}
+.recherche{margin-top:12px;background:#fff;border-radius:999px;padding:4px;display:flex}
+.recherche input{flex:1;border:0;outline:0;padding:10px 14px;font-size:16px;border-radius:999px;min-width:0}
+.recherche button{border:0;background:#f97316;color:#fff;border-radius:999px;padding:0 18px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff;padding:26px 18px}
+.hero h1{margin:0 0 8px;font-size:27px;line-height:1.2}
+.hero p{margin:0;opacity:.92;line-height:1.5}
+section{padding:18px 14px 4px}
+h2.titre{font-size:20px;margin:0 0 12px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:#fff;border-radius:16px;padding:14px 4px;text-align:center;font-size:12px;font-weight:bold;box-shadow:0 2px 8px #0001}
+.cat div{font-size:30px;margin-bottom:6px}
+.carte{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px #0001}
+.badge{display:inline-block;background:#ffedd5;color:#9a3412;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+.carte h3{margin:12px 0 8px;font-size:21px;line-height:1.3}
+.desc{color:#4b5563;line-height:1.5}
+.prix{font-size:26px;font-weight:bold;color:#ea580c}
+a.bouton{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;border-radius:12px;padding:14px;font-weight:bold}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0001}
+.service div{font-size:30px}
+.service b{display:block;margin:8px 0 4px}
+.service span{color:#6b7280;font-size:13px}
+footer{text-align:center;color:#6b7280;padding:28px 16px;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;box-shadow:0 -2px 12px #0002;z-index:10}
+nav a{flex:1;text-align:center;padding:10px 4px;text-decoration:none;color:#374151;font-size:12px;font-weight:bold}
+nav a div{font-size:22px}
 </style>
 </head>
 <body>
-<header>🛒 Zbil Global Store</header>
-<section class="hero">
-<div class="emoji">🐔</div>
-<h1>Réussis ton élevage</h1>
-<p>Des guides pratiques, simples et rentables</p>
+<header>
+<div class="logo">ZBIL <span>DIGITAL</span></div>
+<div class="slogan">SERVICES • FORMATIONS • MARKETPLACE</div>
+<div class="recherche"><input id="q" placeholder="Rechercher un produit..."><button onclick="filtrer()">🔍</button></div>
+</header>
+<div class="hero">
+<h1>Le marché numérique du Bénin et de l'Afrique francophone</h1>
+<p>Produits, formations et services, commandés simplement sur WhatsApp.</p>
+</div>
+<section>
+<h2 class="titre">Catégories</h2>
+<div class="categories">
+<div class="cat"><div>📦</div>Produits</div>
+<div class="cat"><div>🎓</div>Formations</div>
+<div class="cat"><div>💻</div>Services</div>
+<div class="cat"><div>🐔</div>Élevage</div>
+<div class="cat"><div>👕</div>Mode</div>
+<div class="cat"><div>📱</div>Téléphones</div>
+<div class="cat"><div>🍚</div>Alimentation</div>
+<div class="cat"><div>🔧</div>Réparations</div>
+</div>
 </section>
-<main><div id="produits">Chargement...</div></main>
-<footer>© Zbil Global Store<br>Commande rapide sur WhatsApp</footer>
+<section>
+<h2 class="titre">⭐ Produits en vedette</h2>
+<div id="produits">Chargement...</div>
+</section>
+<section>
+<h2 class="titre">Nos services</h2>
+<div class="services">
+<div class="service"><div>🎓</div><b>Formations</b><span>Guides pratiques et cours</span></div>
+<div class="service"><div>🌐</div><b>Création de sites</b><span>Boutiques en ligne</span></div>
+<div class="service"><div>📣</div><b>Publicité</b><span>WhatsApp et réseaux sociaux</span></div>
+<div class="service"><div>🤝</div><b>Accompagnement</b><span>Conseils business</span></div>
+</div>
+</section>
+<footer>© ZBIL DIGITAL<br>Services • Formations • Marketplace</footer>
+<nav>
+<a href="#"><div>🏠</div>Accueil</a>
+<a href="#produits"><div>🛒</div>Boutique</a>
+<a href="https://wa.me/2290157759891"><div>💬</div>WhatsApp</a>
+</nav>
 <script>
 const CLE='sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
-const WHATSAPP='2290157759891';
-async function charger(){
+let tous=[];
+function afficher(liste){
 const zone=document.getElementById('produits');
+if(!liste.length){zone.innerHTML='<p>Aucun produit trouvé.</p>';return;}
+zone.innerHTML=liste.map(p=>{
+const prix=Number(p.price).toLocaleString('fr-FR')+' FCFA';
+const msg=encodeURIComponent('Bonjour ZBIL DIGITAL, je veux acheter : '+p.name_fr+' ('+prix+')');
+return '<article class="carte"><span class="badge">🎓 Formation</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix">'+prix+'</p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">💬 Commander sur WhatsApp</a></article>';
+}).join('');
+}
+function filtrer(){
+const q=document.getElementById('q').value.toLowerCase();
+afficher(tous.filter(p=>p.name_fr.toLowerCase().includes(q)));
+}
+async function charger(){
 try{
 const r=await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price&is_active=eq.true',{headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}});
-const data=await r.json();
-if(!r.ok){zone.textContent='Erreur '+r.status;return;}
-zone.innerHTML=data.map(p=>{
-const prix=Number(p.price).toLocaleString('fr-FR')+' FCFA';
-const msg=encodeURIComponent('Bonjour, je veux acheter : '+p.name_fr+' ('+prix+')');
-return '<article class="carte"><span class="badge">📘 Guide pratique</span><h2>'+p.name_fr+'</h2><p class="desc">'+(p.description_fr||'')+'</p><ul class="avantages"><li>✅ Choisir la bonne race</li><li>✅ Construire son poulailler</li><li>✅ Alimentation et maladies</li><li>✅ Ponte et vente rentable</li></ul><p class="prix">'+prix+'</p><a class="bouton" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">💬 Acheter sur WhatsApp</a><p class="note">Paiement et envoi du guide convenus sur WhatsApp</p></article>';
-}).join('');
-}catch(e){zone.textContent='Erreur réseau : '+e.message;}
+tous=await r.json();
+afficher(tous);
+}catch(e){document.getElementById('produits').textContent='Erreur réseau';}
 }
 charger();
 </script>
