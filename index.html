@@ -3,108 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZBIL DIGITAL</title>
+<title>ZBIL GLOBAL | International Business Platform</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:#f3f4f6;color:#111827;padding-bottom:76px}
-header{background:#0b2a5b;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
-.logo{font-size:24px;font-weight:bold}
-.logo span{color:#f97316}
-.slogan{font-size:12px;opacity:.85;letter-spacing:1px}
-.recherche{margin-top:12px;background:#fff;border-radius:999px;padding:4px;display:flex}
-.recherche input{flex:1;border:0;outline:0;padding:10px 14px;font-size:16px;border-radius:999px;min-width:0}
-.recherche button{border:0;background:#f97316;color:#fff;border-radius:999px;padding:0 18px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#0b2a5b,#2563eb);color:#fff;padding:26px 18px}
-.hero h1{margin:0 0 8px;font-size:27px;line-height:1.2}
-.hero p{margin:0;opacity:.92;line-height:1.5}
-section{padding:18px 14px 4px}
-h2.titre{font-size:20px;margin:0 0 12px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:#fff;border-radius:16px;padding:14px 4px;text-align:center;font-size:12px;font-weight:bold;box-shadow:0 2px 8px #0001}
-.cat div{font-size:30px;margin-bottom:6px}
-.carte{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px #0001}
-.badge{display:inline-block;background:#ffedd5;color:#9a3412;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:bold}
-.carte h3{margin:12px 0 8px;font-size:21px;line-height:1.3}
-.desc{color:#4b5563;line-height:1.5}
-.prix{font-size:26px;font-weight:bold;color:#ea580c}
-a.bouton{display:block;text-align:center;text-decoration:none;background:#25D366;color:#fff;border-radius:12px;padding:14px;font-weight:bold}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.service{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0001}
-.service div{font-size:30px}
-.service b{display:block;margin:8px 0 4px}
-.service span{color:#6b7280;font-size:13px}
-footer{text-align:center;color:#6b7280;padding:28px 16px;font-size:14px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;box-shadow:0 -2px 12px #0002;z-index:10}
-nav a{flex:1;text-align:center;padding:10px 4px;text-decoration:none;color:#374151;font-size:12px;font-weight:bold}
-nav a div{font-size:22px}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f7f8fa;color:#14213d;padding-bottom:70px}
+header{background:#fff;padding:16px 18px 12px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
+.logo{font-family:Georgia,serif;font-size:26px;letter-spacing:2px;color:#0a2540}
+.logo b{color:#c9a227;font-weight:normal}
+.slogan{font-size:10px;letter-spacing:3px;color:#6b7280;margin-top:2px}
+.recherche{margin-top:12px;background:#f1f4f8;border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;display:flex;gap:8px}
+.recherche input{flex:1;border:0;background:none;outline:0;font-size:15px;min-width:0}
+.hero{background:#0a2540;color:#fff;padding:36px 22px 30px}
+.hero .sur{color:#c9a227;font-size:11px;letter-spacing:3px}
+.hero h1{font-family:Georgia,serif;font-weight:normal;font-size:34px;line-height:1.2;margin:12px 0}
+.hero h1 i{color:#c9a227}
+.hero p{color:#cbd5e1;line-height:1.6;margin:0}
+main{padding:24px 16px}
+.sur2{color:#c9a227;font-size:11px;letter-spacing:3px}
+h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:26px;margin:6px 0 18px;color:#0a2540}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dept{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px 16px;cursor:pointer}
+.dept .num{font-family:Georgia,serif;color:#c9a227;font-size:20px}
+.dept h3{font-size:17px;margin:10px 0 6px;color:#0a2540;line-height:1.3}
+.dept p{font-size:13px;color:#6b7280;line-height:1.5;margin:0}
+.dept .fleche{color:#c9a227;margin-top:12px;font-size:18px}
+.retour{background:none;border:0;color:#0a2540;font-size:15px;padding:0;cursor:pointer}
+.bandeau{background:#0a2540;color:#fff;border-radius:16px;padding:28px 22px;margin-bottom:18px}
+.bandeau h2{font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:8px 0}
+.bandeau p{color:#cbd5e1;line-height:1.6;margin:0}
+.carte{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin-bottom:14px}
+.badge{display:inline-block;border:1px solid #c9a227;color:#92600a;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:1px}
+.carte h3{font-family:Georgia,serif;font-weight:normal;font-size:23px;color:#0a2540;margin:14px 0 8px;line-height:1.3}
+.desc{color:#4b5563;line-height:1.6}
+.prix{font-size:28px;color:#0a2540;font-weight:bold}
+.prix span{color:#c9a227;font-size:16px}
+a.bouton{display:block;text-align:center;text-decoration:none;background:#0a2540;color:#fff;border-radius:10px;padding:15px;font-weight:bold;letter-spacing:1px}
+a.bouton.or{background:#c9a227}
+.vide{text-align:center;padding:36px 20px;color:#6b7280;line-height:1.7}
+footer{text-align:center;color:#6b7280;padding:30px 16px;font-size:13px;line-height:1.8}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;z-index:10}
+nav a{flex:1;text-align:center;padding:12px 4px;text-decoration:none;color:#374151;font-size:12px;letter-spacing:1px}
+nav a.actif{color:#0a2540;font-weight:bold;border-top:2px solid #c9a227}
+.cache{display:none}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">ZBIL <span>DIGITAL</span></div>
-<div class="slogan">SERVICES • FORMATIONS • MARKETPLACE</div>
-<div class="recherche"><input id="q" placeholder="Rechercher un produit..."><button onclick="filtrer()">🔍</button></div>
+<div class="logo">ZBIL <b>GLOBAL</b></div>
+<div class="slogan">INTERNATIONAL BUSINESS PLATFORM</div>
+<div class="recherche"><span>⌕</span><input id="q" placeholder="Rechercher un département..." oninput="filtrer()"></div>
 </header>
-<div class="hero">
-<h1>Le marché numérique du Bénin et de l'Afrique francophone</h1>
-<p>Produits, formations et services, commandés simplement sur WhatsApp.</p>
-</div>
-<section>
-<h2 class="titre">Catégories</h2>
-<div class="categories">
-<div class="cat"><div>📦</div>Produits</div>
-<div class="cat"><div>🎓</div>Formations</div>
-<div class="cat"><div>💻</div>Services</div>
-<div class="cat"><div>🐔</div>Élevage</div>
-<div class="cat"><div>👕</div>Mode</div>
-<div class="cat"><div>📱</div>Téléphones</div>
-<div class="cat"><div>🍚</div>Alimentation</div>
-<div class="cat"><div>🔧</div>Réparations</div>
-</div>
+
+<div id="vue-accueil">
+<section class="hero">
+<div class="sur">PLATEFORME COMMERCIALE INTERNATIONALE</div>
+<h1>Commerce, Services, <i>Formation,</i> Opportunités</h1>
+<p>Une plateforme unique, organisée en départements spécialisés, pour développer votre activité à l'international.</p>
 </section>
-<section>
-<h2 class="titre">⭐ Produits en vedette</h2>
-<div id="produits">Chargement...</div>
-</section>
-<section>
-<h2 class="titre">Nos services</h2>
-<div class="services">
-<div class="service"><div>🎓</div><b>Formations</b><span>Guides pratiques et cours</span></div>
-<div class="service"><div>🌐</div><b>Création de sites</b><span>Boutiques en ligne</span></div>
-<div class="service"><div>📣</div><b>Publicité</b><span>WhatsApp et réseaux sociaux</span></div>
-<div class="service"><div>🤝</div><b>Accompagnement</b><span>Conseils business</span></div>
+<main>
+<div class="sur2">NOS UNIVERS</div>
+<h2 class="titre">Nos 8 départements</h2>
+<div class="grille" id="grille"></div>
+</main>
 </div>
-</section>
-<footer>© ZBIL DIGITAL<br>Services • Formations • Marketplace</footer>
+
+<div id="vue-dept" class="cache">
+<main>
+<button class="retour" onclick="accueil()">← Tous les départements</button>
+<div style="height:16px"></div>
+<div class="bandeau">
+<div class="sur" id="d-num" style="color:#c9a227;font-size:11px;letter-spacing:3px"></div>
+<h2 id="d-titre"></h2>
+<p id="d-desc"></p>
+</div>
+<div id="d-contenu">Chargement...</div>
+</main>
+</div>
+
+<footer>ZBIL GLOBAL<br>Commerce • Services • Formation • Opportunités</footer>
 <nav>
-<a href="#"><div>🏠</div>Accueil</a>
-<a href="#produits"><div>🛒</div>Boutique</a>
-<a href="https://wa.me/2290157759891"><div>💬</div>WhatsApp</a>
+<a href="#" class="actif" onclick="accueil();return false">Accueil</a>
+<a href="#" onclick="accueil();return false">Départements</a>
+<a href="https://wa.me/2290157759891">Contact</a>
 </nav>
+
 <script>
+const DEPTS=[
+{n:'01',t:'Commerce physique',d:'Produits, distribution et vente de biens.',id:'commerce'},
+{n:'02',t:'Produits digitaux',d:'E-books, logiciels, fichiers et ressources numériques.',id:'digital'},
+{n:'03',t:'Formations professionnelles',d:'Cours, programmes et apprentissage structuré.',id:'formations'},
+{n:'04',t:'Services professionnels',d:'Conseil, design, informatique et prestations.',id:'services'},
+{n:'05',t:'Agriculture et agrobusiness',d:'Production, élevage et commerce agricole.',id:'agriculture'},
+{n:'06',t:'Importation et exportation',d:'Fournisseurs et échanges internationaux.',id:'import-export'},
+{n:'07',t:'Immobilier',d:'Vente, location et annonces immobilières.',id:'immobilier'},
+{n:'08',t:'Opportunités et partenariats',d:'Collaboration et relations d\u2019affaires.',id:'partenariats'}
+];
 const CLE='sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
-let tous=[];
-function afficher(liste){
-const zone=document.getElementById('produits');
-if(!liste.length){zone.innerHTML='<p>Aucun produit trouvé.</p>';return;}
-zone.innerHTML=liste.map(p=>{
-const prix=Number(p.price).toLocaleString('fr-FR')+' FCFA';
-const msg=encodeURIComponent('Bonjour ZBIL DIGITAL, je veux acheter : '+p.name_fr+' ('+prix+')');
-return '<article class="carte"><span class="badge">🎓 Formation</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix">'+prix+'</p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">💬 Commander sur WhatsApp</a></article>';
-}).join('');
+function grille(liste){
+document.getElementById('grille').innerHTML=liste.map(x=>
+'<div class="dept" onclick="ouvrir(\''+x.id+'\')"><div class="num">'+x.n+'</div><h3>'+x.t+'</h3><p>'+x.d+'</p><div class="fleche">→</div></div>'
+).join('')||'<p>Aucun département trouvé.</p>';
 }
 function filtrer(){
 const q=document.getElementById('q').value.toLowerCase();
-afficher(tous.filter(p=>p.name_fr.toLowerCase().includes(q)));
+grille(DEPTS.filter(x=>x.t.toLowerCase().includes(q)));
 }
-async function charger(){
+function accueil(){
+document.getElementById('vue-dept').classList.add('cache');
+document.getElementById('vue-accueil').classList.remove('cache');
+window.scrollTo(0,0);
+}
+async function ouvrir(id){
+const x=DEPTS.find(d=>d.id===id);
+document.getElementById('vue-accueil').classList.add('cache');
+document.getElementById('vue-dept').classList.remove('cache');
+document.getElementById('d-num').textContent='DÉPARTEMENT '+x.n;
+document.getElementById('d-titre').textContent=x.t;
+document.getElementById('d-desc').textContent=x.d;
+window.scrollTo(0,0);
+const zone=document.getElementById('d-contenu');
+if(id!=='formations'){
+const msg=encodeURIComponent('Bonjour ZBIL GLOBAL, je suis intéressé par le département : '+x.t);
+zone.innerHTML='<div class="carte vide"><h3 style="font-family:Georgia,serif;color:#0a2540">Ouverture prochaine</h3><p>Ce département est en préparation.<br>Écrivez-nous pour être informé en premier ou proposer une offre.</p><br><a class="bouton or" href="https://wa.me/2290157759891?text='+msg+'">Nous contacter sur WhatsApp</a></div>';
+return;
+}
+zone.innerHTML='Chargement du catalogue...';
 try{
 const r=await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price&is_active=eq.true',{headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}});
-tous=await r.json();
-afficher(tous);
-}catch(e){document.getElementById('produits').textContent='Erreur réseau';}
+const data=await r.json();
+zone.innerHTML=data.map(p=>{
+const prix=Number(p.price).toLocaleString('fr-FR');
+const msg=encodeURIComponent('Bonjour ZBIL GLOBAL, je veux m\u2019inscrire à la formation : '+p.name_fr+' ('+prix+' FCFA)');
+return '<article class="carte"><span class="badge">FORMATION</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix">'+prix+' <span>FCFA</span></p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">S\u2019inscrire sur WhatsApp</a></article>';
+}).join('')||'<p>Aucune formation disponible.</p>';
+}catch(e){zone.textContent='Erreur réseau, réessayez.';}
 }
-charger();
+grille(DEPTS);
 </script>
 </body>
 </html>
