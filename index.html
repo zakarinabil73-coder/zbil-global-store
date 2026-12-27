@@ -6,27 +6,40 @@
 <title>ZBIL GLOBAL | International Business Platform</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f7f8fa;color:#14213d;padding-bottom:70px}
-header{background:#fff;padding:16px 18px 12px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
-.logo{font-family:Georgia,serif;font-size:26px;letter-spacing:2px;color:#0a2540}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f7f8fa;color:#14213d;padding-bottom:72px}
+header{background:#fff;padding:14px 18px 12px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
+.marque{display:flex;align-items:center;gap:12px}
+.zlogo{font-family:Georgia,serif;font-size:42px;line-height:1;color:#0a2540;border-right:2px solid #c9a227;padding-right:12px}
+.zlogo span{color:#c9a227}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:#0a2540}
 .logo b{color:#c9a227;font-weight:normal}
-.slogan{font-size:10px;letter-spacing:3px;color:#6b7280;margin-top:2px}
+.slogan{font-size:9px;letter-spacing:3px;color:#6b7280;margin-top:3px}
 .recherche{margin-top:12px;background:#f1f4f8;border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;display:flex;gap:8px}
 .recherche input{flex:1;border:0;background:none;outline:0;font-size:15px;min-width:0}
-.hero{background:#0a2540;color:#fff;padding:36px 22px 30px}
-.hero .sur{color:#c9a227;font-size:11px;letter-spacing:3px}
-.hero h1{font-family:Georgia,serif;font-weight:normal;font-size:34px;line-height:1.2;margin:12px 0}
-.hero h1 i{color:#c9a227}
-.hero p{color:#cbd5e1;line-height:1.6;margin:0}
-main{padding:24px 16px}
-.sur2{color:#c9a227;font-size:11px;letter-spacing:3px}
-h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:26px;margin:6px 0 18px;color:#0a2540}
+.hero{margin:16px;border-radius:20px;color:#fff;padding:30px 22px;background:linear-gradient(100deg,rgba(6,25,52,.96) 35%,rgba(6,25,52,.55)),url('https://images.unsplash.com/photo-1605745341112-85968b19335b?w=1200&q=80') center/cover,#0a2540}
+.hero .sur{color:#e8c766;font-size:10px;letter-spacing:2px;border:1px solid #c9a227;border-radius:999px;padding:6px 12px;display:inline-block}
+.hero h1{font-family:Georgia,serif;font-weight:normal;font-size:36px;line-height:1.18;margin:16px 0 12px}
+.hero h1 i{color:#e8c766}
+.hero p{color:#dbe4f0;line-height:1.6;margin:0 0 20px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-or{background:#c9a227;color:#0a2540;border:0;border-radius:999px;padding:13px 20px;font-weight:bold;font-size:15px;cursor:pointer}
+.btn-vide{background:transparent;color:#fff;border:1px solid #ffffff88;border-radius:999px;padding:13px 20px;font-size:15px;cursor:pointer}
+.confiance{display:flex;gap:16px;margin-top:22px;font-size:12px;color:#dbe4f0;flex-wrap:wrap}
+main{padding:8px 16px 24px}
+.sur2{color:#b8912a;font-size:11px;letter-spacing:3px}
+h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:27px;margin:6px 0 18px;color:#0a2540}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dept{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px 16px;cursor:pointer}
-.dept .num{font-family:Georgia,serif;color:#c9a227;font-size:20px}
-.dept h3{font-size:17px;margin:10px 0 6px;color:#0a2540;line-height:1.3}
-.dept p{font-size:13px;color:#6b7280;line-height:1.5;margin:0}
-.dept .fleche{color:#c9a227;margin-top:12px;font-size:18px}
+.dept{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;cursor:pointer;position:relative}
+.dept .num{font-family:Georgia,serif;color:#b9c6d8;font-size:21px}
+.icone{width:58px;height:58px;border-radius:50%;background:#eef3fa;display:flex;align-items:center;justify-content:center;margin:8px auto}
+.icone svg{width:30px;height:30px;stroke:#0a2540;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dept h3{font-size:16px;margin:8px 0 6px;color:#0a2540;line-height:1.3;text-align:center}
+.dept p{font-size:12px;color:#6b7280;line-height:1.5;margin:0;text-align:center}
+.dept .trait{width:34px;height:2px;background:#c9a227;margin:12px auto 4px}
+.dept .fleche{color:#b8912a;text-align:right;font-size:17px}
+.eco{background:#0a2540;color:#fff;border-radius:16px;padding:22px;margin-top:18px}
+.eco h3{font-family:Georgia,serif;font-weight:normal;font-size:21px;margin:0 0 8px}
+.eco p{color:#cbd5e1;line-height:1.6;margin:0 0 16px;font-size:14px}
 .retour{background:none;border:0;color:#0a2540;font-size:15px;padding:0;cursor:pointer}
 .bandeau{background:#0a2540;color:#fff;border-radius:16px;padding:28px 22px;margin-bottom:18px}
 .bandeau h2{font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:8px 0}
@@ -36,43 +49,59 @@ h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:26px;margin:6px 
 .carte h3{font-family:Georgia,serif;font-weight:normal;font-size:23px;color:#0a2540;margin:14px 0 8px;line-height:1.3}
 .desc{color:#4b5563;line-height:1.6}
 .prix{font-size:28px;color:#0a2540;font-weight:bold}
-.prix span{color:#c9a227;font-size:16px}
+.prix span{color:#b8912a;font-size:16px}
 a.bouton{display:block;text-align:center;text-decoration:none;background:#0a2540;color:#fff;border-radius:10px;padding:15px;font-weight:bold;letter-spacing:1px}
-a.bouton.or{background:#c9a227}
+a.bouton.or{background:#c9a227;color:#0a2540}
 .vide{text-align:center;padding:36px 20px;color:#6b7280;line-height:1.7}
-footer{text-align:center;color:#6b7280;padding:30px 16px;font-size:13px;line-height:1.8}
+footer{text-align:center;color:#6b7280;padding:26px 16px;font-size:13px;line-height:1.8}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;z-index:10}
-nav a{flex:1;text-align:center;padding:12px 4px;text-decoration:none;color:#374151;font-size:12px;letter-spacing:1px}
-nav a.actif{color:#0a2540;font-weight:bold;border-top:2px solid #c9a227}
+nav a{flex:1;text-align:center;padding:9px 2px 7px;text-decoration:none;color:#6b7280;font-size:11px}
+nav a svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;display:block;margin:0 auto 3px}
+nav a.actif{color:#0a2540;font-weight:bold}
 .cache{display:none}
 </style>
 </head>
 <body>
 <header>
+<div class="marque">
+<div class="zlogo">Z<span>Z</span></div>
+<div>
 <div class="logo">ZBIL <b>GLOBAL</b></div>
 <div class="slogan">INTERNATIONAL BUSINESS PLATFORM</div>
-<div class="recherche"><span>⌕</span><input id="q" placeholder="Rechercher un département..." oninput="filtrer()"></div>
+</div>
+</div>
+<div class="recherche"><span>⌕</span><input id="q" placeholder="Rechercher un produit, un service, une formation..." oninput="filtrer()"></div>
 </header>
 
 <div id="vue-accueil">
 <section class="hero">
-<div class="sur">PLATEFORME COMMERCIALE INTERNATIONALE</div>
-<h1>Commerce, Services, <i>Formation,</i> Opportunités</h1>
-<p>Une plateforme unique, organisée en départements spécialisés, pour développer votre activité à l'international.</p>
+<span class="sur">PLATEFORME COMMERCIALE INTERNATIONALE</span>
+<h1>Commerce,<br>Services,<br><i>Formation,</i><br>Opportunités</h1>
+<p>Une plateforme unique pour développer votre activité à l'international.</p>
+<div class="btns">
+<button class="btn-or" onclick="document.getElementById('departements').scrollIntoView({behavior:'smooth'})">Explorer la plateforme →</button>
+<button class="btn-vide" onclick="ouvrir('partenariats')">Découvrir</button>
+</div>
+<div class="confiance"><span>◈ Réseau international</span><span>◎ Solutions intégrées</span><span>↗ Croissance durable</span></div>
 </section>
-<main>
+<main id="departements">
 <div class="sur2">NOS UNIVERS</div>
 <h2 class="titre">Nos 8 départements</h2>
 <div class="grille" id="grille"></div>
+<div class="eco">
+<h3>Un écosystème, huit expertises</h3>
+<p>ZBIL GLOBAL connecte les talents, les entreprises et les opportunités.</p>
+<button class="btn-or" onclick="ouvrir('partenariats')">En savoir plus →</button>
+</div>
 </main>
 </div>
 
 <div id="vue-dept" class="cache">
-<main>
+<main style="padding-top:20px">
 <button class="retour" onclick="accueil()">← Tous les départements</button>
 <div style="height:16px"></div>
 <div class="bandeau">
-<div class="sur" id="d-num" style="color:#c9a227;font-size:11px;letter-spacing:3px"></div>
+<div id="d-num" style="color:#e8c766;font-size:11px;letter-spacing:3px"></div>
 <h2 id="d-titre"></h2>
 <p id="d-desc"></p>
 </div>
@@ -82,26 +111,38 @@ nav a.actif{color:#0a2540;font-weight:bold;border-top:2px solid #c9a227}
 
 <footer>ZBIL GLOBAL<br>Commerce • Services • Formation • Opportunités</footer>
 <nav>
-<a href="#" class="actif" onclick="accueil();return false">Accueil</a>
-<a href="#" onclick="accueil();return false">Départements</a>
-<a href="https://wa.me/2290157759891">Contact</a>
+<a href="#" class="actif" onclick="accueil();return false"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H14v-6h-4v6H3z"/></svg>Accueil</a>
+<a href="#" onclick="accueil();setTimeout(()=>document.getElementById('departements').scrollIntoView(),50);return false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Départements</a>
+<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});document.getElementById('q').focus();return false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Recherche</a>
+<a href="#" onclick="alert('Favoris : bientôt disponible');return false"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.8 5.2 4 7.8 4c1.7 0 3.2.9 4.2 2.3C13 4.9 14.5 4 16.2 4 18.8 4 21 5.8 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg>Favoris</a>
+<a href="#" onclick="alert('Compte client : bientôt disponible');return false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Compte</a>
 </nav>
 
 <script>
+const ICO={
+commerce:'<svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/></svg>',
+digital:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M12 7v6M9.5 10.5L12 13l2.5-2.5M2 20h20"/></svg>',
+formations:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></svg>',
+services:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/></svg>',
+agriculture:'<svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13C12 8 9 4.5 4 4c0 6 3 9 8 9z"/><path d="M12 10c0-4 2.5-6.5 7-7 0 5-2.5 7.5-7 7z"/></svg>',
+'import-export':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>',
+immobilier:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 10h3a1 1 0 0 1 1 1v10M3 21h18"/><path d="M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0"/></svg>',
+partenariats:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.8"/><path d="M2.5 20c.8-3.4 2.8-5 5.5-5s4.7 1.6 5.5 5M15.5 15.4c2.9-.4 5.2 1.2 6 4.6"/></svg>'
+};
 const DEPTS=[
-{n:'01',t:'Commerce physique',d:'Produits, distribution et vente de biens.',id:'commerce'},
-{n:'02',t:'Produits digitaux',d:'E-books, logiciels, fichiers et ressources numériques.',id:'digital'},
-{n:'03',t:'Formations professionnelles',d:'Cours, programmes et apprentissage structuré.',id:'formations'},
-{n:'04',t:'Services professionnels',d:'Conseil, design, informatique et prestations.',id:'services'},
-{n:'05',t:'Agriculture et agrobusiness',d:'Production, élevage et commerce agricole.',id:'agriculture'},
-{n:'06',t:'Importation et exportation',d:'Fournisseurs et échanges internationaux.',id:'import-export'},
-{n:'07',t:'Immobilier',d:'Vente, location et annonces immobilières.',id:'immobilier'},
-{n:'08',t:'Opportunités et partenariats',d:'Collaboration et relations d\u2019affaires.',id:'partenariats'}
+{n:'01',t:'Commerce physique',d:'Produits, distribution et vente de biens à l\u2019international.',id:'commerce'},
+{n:'02',t:'Produits digitaux',d:'Solutions numériques, contenus et services en ligne.',id:'digital'},
+{n:'03',t:'Formations professionnelles',d:'Parcours certifiants pour monter en compétences.',id:'formations'},
+{n:'04',t:'Services professionnels',d:'Conseil, accompagnement et expertise pour entreprises.',id:'services'},
+{n:'05',t:'Agriculture et agrobusiness',d:'Production, transformation et valorisation agricole.',id:'agriculture'},
+{n:'06',t:'Importation et exportation',d:'Logistique et échanges commerciaux transfrontaliers.',id:'import-export'},
+{n:'07',t:'Immobilier',d:'Investissement, gestion et développement immobilier.',id:'immobilier'},
+{n:'08',t:'Opportunités et partenariats',d:'Collaborations, réseau et projets d\u2019avenir.',id:'partenariats'}
 ];
 const CLE='sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
 function grille(liste){
 document.getElementById('grille').innerHTML=liste.map(x=>
-'<div class="dept" onclick="ouvrir(\''+x.id+'\')"><div class="num">'+x.n+'</div><h3>'+x.t+'</h3><p>'+x.d+'</p><div class="fleche">→</div></div>'
+'<div class="dept" onclick="ouvrir(\''+x.id+'\')"><div class="num">'+x.n+'</div><div class="icone">'+ICO[x.id]+'</div><h3>'+x.t+'</h3><p>'+x.d+'</p><div class="trait"></div><div class="fleche">→</div></div>'
 ).join('')||'<p>Aucun département trouvé.</p>';
 }
 function filtrer(){
@@ -124,7 +165,7 @@ window.scrollTo(0,0);
 const zone=document.getElementById('d-contenu');
 if(id!=='formations'){
 const msg=encodeURIComponent('Bonjour ZBIL GLOBAL, je suis intéressé par le département : '+x.t);
-zone.innerHTML='<div class="carte vide"><h3 style="font-family:Georgia,serif;color:#0a2540">Ouverture prochaine</h3><p>Ce département est en préparation.<br>Écrivez-nous pour être informé en premier ou proposer une offre.</p><br><a class="bouton or" href="https://wa.me/2290157759891?text='+msg+'">Nous contacter sur WhatsApp</a></div>';
+zone.innerHTML='<div class="carte vide"><h3>Ouverture prochaine</h3><p>Ce département est en préparation.<br>Écrivez-nous pour être informé en premier ou proposer une offre.</p><br><a class="bouton or" href="https://wa.me/2290157759891?text='+msg+'">Nous contacter sur WhatsApp</a></div>';
 return;
 }
 zone.innerHTML='Chargement du catalogue...';
