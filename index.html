@@ -10,7 +10,7 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f7f8fa;color:#1
 header{background:#fff;padding:14px 18px 12px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
 .marque{display:flex;align-items:center;gap:12px}
 .zlogo{font-family:Georgia,serif;font-size:42px;line-height:1;color:#0a2540;border-right:2px solid #c9a227;padding-right:12px}
-.zlogo span{color:#c9a227}
+.zlogo span{color:#c9a227;margin-left:-20px}
 .logo{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:#0a2540}
 .logo b{color:#c9a227;font-weight:normal}
 .slogan{font-size:9px;letter-spacing:3px;color:#6b7280;margin-top:3px}
@@ -29,7 +29,7 @@ main{padding:8px 16px 24px}
 .sur2{color:#b8912a;font-size:11px;letter-spacing:3px}
 h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:27px;margin:6px 0 18px;color:#0a2540}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dept{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;cursor:pointer;position:relative}
+.dept{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;cursor:pointer}
 .dept .num{font-family:Georgia,serif;color:#b9c6d8;font-size:21px}
 .icone{width:58px;height:58px;border-radius:50%;background:#eef3fa;display:flex;align-items:center;justify-content:center;margin:8px auto}
 .icone svg{width:30px;height:30px;stroke:#0a2540;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -45,7 +45,7 @@ h2.titre{font-family:Georgia,serif;font-weight:normal;font-size:27px;margin:6px 
 .bandeau h2{font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:8px 0}
 .bandeau p{color:#cbd5e1;line-height:1.6;margin:0}
 .carte{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin-bottom:14px}
-.badge{display:inline-block;border:1px solid #c9a227;color:#92600a;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:1px}
+.badge{display:inline-block;border:1px solid #c9a227;color:#92600a;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
 .carte h3{font-family:Georgia,serif;font-weight:normal;font-size:23px;color:#0a2540;margin:14px 0 8px;line-height:1.3}
 .desc{color:#4b5563;line-height:1.6}
 .prix{font-size:28px;color:#0a2540;font-weight:bold}
@@ -126,18 +126,18 @@ formations:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6
 services:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/></svg>',
 agriculture:'<svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13C12 8 9 4.5 4 4c0 6 3 9 8 9z"/><path d="M12 10c0-4 2.5-6.5 7-7 0 5-2.5 7.5-7 7z"/></svg>',
 'import-export':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>',
-immobilier:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 10h3a1 1 0 0 1 1 1v10M3 21h18"/><path d="M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0"/></svg>',
+immobilier:'<svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 10h3a1 1 0 0 1 1 1v10M3 21h18"/><path d="M8 7h2M8 11h2M8 15h2"/></svg>',
 partenariats:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.8"/><path d="M2.5 20c.8-3.4 2.8-5 5.5-5s4.7 1.6 5.5 5M15.5 15.4c2.9-.4 5.2 1.2 6 4.6"/></svg>'
 };
 const DEPTS=[
-{n:'01',t:'Commerce physique',d:'Produits, distribution et vente de biens à l\u2019international.',id:'commerce'},
-{n:'02',t:'Produits digitaux',d:'Solutions numériques, contenus et services en ligne.',id:'digital'},
-{n:'03',t:'Formations professionnelles',d:'Parcours certifiants pour monter en compétences.',id:'formations'},
-{n:'04',t:'Services professionnels',d:'Conseil, accompagnement et expertise pour entreprises.',id:'services'},
-{n:'05',t:'Agriculture et agrobusiness',d:'Production, transformation et valorisation agricole.',id:'agriculture'},
-{n:'06',t:'Importation et exportation',d:'Logistique et échanges commerciaux transfrontaliers.',id:'import-export'},
-{n:'07',t:'Immobilier',d:'Investissement, gestion et développement immobilier.',id:'immobilier'},
-{n:'08',t:'Opportunités et partenariats',d:'Collaborations, réseau et projets d\u2019avenir.',id:'partenariats'}
+{n:'01',t:'Commerce physique',d:'Produits, distribution et vente de biens à l\u2019international.',id:'commerce',action:'Commander'},
+{n:'02',t:'Produits digitaux',d:'Solutions numériques, contenus et services en ligne.',id:'digital',action:'Acheter'},
+{n:'03',t:'Formations professionnelles',d:'Parcours certifiants pour monter en compétences.',id:'formations',action:'S\u2019inscrire'},
+{n:'04',t:'Services professionnels',d:'Conseil, accompagnement et expertise pour entreprises.',id:'services',action:'Demander un devis'},
+{n:'05',t:'Agriculture et agrobusiness',d:'Production, transformation et valorisation agricole.',id:'agriculture',action:'Demander un prix'},
+{n:'06',t:'Importation et exportation',d:'Logistique et échanges commerciaux transfrontaliers.',id:'import-export',action:'Demander un devis'},
+{n:'07',t:'Immobilier',d:'Investissement, gestion et développement immobilier.',id:'immobilier',action:'Visiter'},
+{n:'08',t:'Opportunités et partenariats',d:'Collaborations, réseau et projets d\u2019avenir.',id:'partenariats',action:'En discuter'}
 ];
 const CLE='sb_publishable_M1E3ULvtIrzb-lJ6Uz4zvg_GYCf5fcV';
 function grille(liste){
@@ -163,20 +163,20 @@ document.getElementById('d-titre').textContent=x.t;
 document.getElementById('d-desc').textContent=x.d;
 window.scrollTo(0,0);
 const zone=document.getElementById('d-contenu');
-if(id!=='formations'){
+zone.innerHTML='Chargement du catalogue...';
+try{
+const r=await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price,image_url&is_active=eq.true&department=eq.'+id,{headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}});
+const data=await r.json();
+if(!data.length){
 const msg=encodeURIComponent('Bonjour ZBIL GLOBAL, je suis intéressé par le département : '+x.t);
 zone.innerHTML='<div class="carte vide"><h3>Ouverture prochaine</h3><p>Ce département est en préparation.<br>Écrivez-nous pour être informé en premier ou proposer une offre.</p><br><a class="bouton or" href="https://wa.me/2290157759891?text='+msg+'">Nous contacter sur WhatsApp</a></div>';
 return;
 }
-zone.innerHTML='Chargement du catalogue...';
-try{
-const r=await fetch('https://jcpsrfuahlofgbdoeuro.supabase.co/rest/v1/products?select=id,name_fr,description_fr,price&is_active=eq.true',{headers:{'apikey':CLE,'Authorization':'Bearer '+CLE}});
-const data=await r.json();
 zone.innerHTML=data.map(p=>{
 const prix=Number(p.price).toLocaleString('fr-FR');
-const msg=encodeURIComponent('Bonjour ZBIL GLOBAL, je veux m\u2019inscrire à la formation : '+p.name_fr+' ('+prix+' FCFA)');
-return '<article class="carte"><span class="badge">FORMATION</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix">'+prix+' <span>FCFA</span></p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">S\u2019inscrire sur WhatsApp</a></article>';
-}).join('')||'<p>Aucune formation disponible.</p>';
+const msg=encodeURIComponent('Bonjour ZBIL GLOBAL ('+x.t+'), je suis intéressé par : '+p.name_fr+' ('+prix+' FCFA)');
+return '<article class="carte"><span class="badge">'+x.t+'</span><h3>'+p.name_fr+'</h3><p class="desc">'+(p.description_fr||'')+'</p><p class="prix">'+prix+' <span>FCFA</span></p><a class="bouton" href="https://wa.me/2290157759891?text='+msg+'">'+x.action+' sur WhatsApp</a></article>';
+}).join('');
 }catch(e){zone.textContent='Erreur réseau, réessayez.';}
 }
 grille(DEPTS);
