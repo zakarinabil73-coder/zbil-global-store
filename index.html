@@ -95,4 +95,20 @@ let d=await r.json();
 if(d.access_token){TOKEN=d.access_token;localStorage.setItem('zbil_token',TOKEN);vue('vue-admin');listeAdmin()}
 else alert('Connexion refusée : vérifie email et mot de passe');
 }
+</script> <script>
+function montrerAdmin(){
+document.querySelectorAll('[id^="vue-"]').forEach(e=>e.classList.add('cache'));
+document.getElementById('vue-admin').classList.remove('cache');
+window.scrollTo(0,0);
+charger().then(listeAdmin);
+}
+async function admin(){
+if(TOKEN){montrerAdmin();return}
+let email=prompt('Email admin');if(!email)return;
+let mdp=prompt('Mot de passe admin');if(!mdp)return;
+let r=await fetch('https://jcpstufhlgofbdeouo.supabase.co/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify({email:email.trim(),password:mdp})});
+let d=await r.json();
+if(d.access_token){TOKEN=d.access_token;localStorage.setItem('zbil_token',TOKEN);montrerAdmin()}
+else alert('Connexion refusée : vérifie email et mot de passe');
+}
 </script> </body></html>
