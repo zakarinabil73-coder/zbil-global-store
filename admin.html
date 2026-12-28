@@ -36,7 +36,9 @@ EXEMPLE=p[0]||{};
 z.innerHTML='<h3>Publier un produit</h3>'
 +'<input id="nom" placeholder="Nom du produit" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
 +'<input id="prix" type="number" placeholder="Prix" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
-+'<input id="img" placeholder="Lien image https://..." style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
++'<label style="display:block;padding:14px;margin:6px 0;background:#111;color:#fff;text-align:center">📸 Choisir une photo<input id="photo" type="file" accept="image/*" style="display:none" onchange="envoyerPhoto(this)"></label>'
++'<div id="etatPhoto"></div>'
++'<input id="img" placeholder="Ou lien image https://..." style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
 +'<textarea id="desc" placeholder="Description" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box"></textarea>'
 +'<button onclick="publier()" style="padding:12px 20px;background:#111;color:#fff;border:0">Publier</button>'
 +'<h3>Produits ('+p.length+')</h3>'
@@ -45,6 +47,19 @@ z.innerHTML='<h3>Publier un produit</h3>'
 +'<div><b>'+(x.name_fr||'Sans nom')+'</b> : '+(x.price||0)+' '+(x.currency||'')+(x.is_active?'':' (masqué)')+'</div>'
 +'<button onclick="basculer(\''+x.id+'\','+(!x.is_active)+')">'+(x.is_active?'Masquer':'Afficher')+'</button> '
 +'<button onclick="supprimer(\''+x.id+'\')" style="color:red">Supprimer</button></div>').join('');
+}
+async function envoyerPhoto(champ){
+let f=champ.files[0];if(!f)return;
+let etat=document.getElementById('etatPhoto');
+etat.textContent='Envoi de la photo...';
+let ext=(f.name.split('.').pop()||'jpg').toLowerCase();
+let chemin=Date.now()+'.'+ext;
+let r=await fetch(BASE+'/storage/v1/object/produits/'+chemin,{method:'POST',headers:{apikey:CLE,Authorization:'Bearer '+TOKEN,'Content-Type':f.type||'image/jpeg'},body:f});
+if(r.ok){
+let url=BASE+'/storage/v1/object/public/produits/'+chemin;
+document.getElementById('img').value=url;
+etat.innerHTML='Photo envoyée ✅<br><img src="'+url+'" style="width:140px;margin-top:6px">';
+}else etat.textContent='Erreur photo : '+await r.text();
 }
 async function publier(){
 let corps={name_fr:document.getElementById('nom').value.trim(),
