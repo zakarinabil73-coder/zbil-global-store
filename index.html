@@ -111,4 +111,13 @@ let d=await r.json();
 if(d.access_token){TOKEN=d.access_token;localStorage.setItem('zbil_token',TOKEN);montrerAdmin()}
 else alert('Connexion refusée : vérifie email et mot de passe');
 }
+</script> <script>
+function montrerAdmin(){
+let a=document.getElementById('vue-admin');
+document.querySelectorAll('[id^="vue-"]').forEach(e=>{e.classList.add('cache');e.style.display='none'});
+a.classList.remove('cache');a.style.display='block';
+window.scrollTo(0,0);
+try{listeAdmin()}catch(e){}
+alert('Admin ouvert');
+}
 </script> </body></html>
