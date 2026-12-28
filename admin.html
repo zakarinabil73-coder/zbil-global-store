@@ -10,7 +10,7 @@
 </div>
 <div id="zone" style="margin-top:16px"></div>
 <script>
-let CLE='',SB='',BASE='',TOKEN='',EXEMPLE={},deptManuel=false;
+let CLE='',SB='',BASE='',TOKEN='',EXEMPLE={},deptManuel=false,editId=null,PRODUITS=[];
 let z=document.getElementById('zone');
 const DEPTS=[['commerce','Commerce physique'],['numérique','Produits digitaux'],['formations','Formations'],['services','Services professionnels'],['agriculture','Agriculture'],['import-export','Import / Export'],['immobilier','Immobilier'],['partenariats','Partenariats']];
 function nomDept(v){let d=DEPTS.find(x=>x[0]===v);return d?d[1]:v}
@@ -56,9 +56,10 @@ async function afficher(){
 let r=await fetch(SB+'?select=*&order=created_at.desc',{headers:entetes()});
 let p=await r.json();
 if(!Array.isArray(p)){z.textContent=JSON.stringify(p);return}
+PRODUITS=p;
 EXEMPLE=p[0]||{};
-deptManuel=false;
-z.innerHTML='<h3>Publier un produit</h3>'
+deptManuel=false;editId=null;
+z.innerHTML='<h3 id="titreForm">Publier un produit</h3>'
 +'<input id="nom" placeholder="Nom du produit" oninput="detecterDept()" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
 +'<input id="prix" type="number" placeholder="Prix" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
 +'<label style="display:block;margin-top:10px"><b>Département</b></label>'
@@ -68,14 +69,32 @@ z.innerHTML='<h3>Publier un produit</h3>'
 +'<div id="etatPhoto"></div>'
 +'<input id="img" placeholder="Ou lien image https://..." style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
 +'<textarea id="desc" placeholder="Description" oninput="detecterDept()" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box"></textarea>'
-+'<button onclick="publier()" style="padding:12px 20px;background:#111;color:#fff;border:0">Publier</button>'
++'<button id="btnPublier" onclick="publier()" style="padding:12px 20px;background:#111;color:#fff;border:0">Publier</button> '
++'<button id="btnAnnuler" onclick="afficher()" style="padding:12px 20px;display:none">Annuler</button>'
 +'<h3>Produits ('+p.length+')</h3>'
 +p.map(x=>'<div style="border:1px solid #ddd;padding:10px;margin:8px 0">'
 +(x.image_url?'<img src="'+x.image_url+'" style="width:70px;height:70px;object-fit:cover">':'')
 +'<div><b>'+(x.name_fr||'Sans nom')+'</b> : '+(x.price||0)+' '+(x.currency||'')+(x.is_active?'':' (masqué)')+'</div>'
 +'<select onchange="changerDept(\''+x.id+'\',this.value)" style="display:block;width:100%;padding:10px;margin:8px 0;background:#fff">'+optionsDept(x.department||'commerce')+'</select>'
++'<button onclick="modifier(\''+x.id+'\')">✏️ Modifier</button> '
 +'<button onclick="basculer(\''+x.id+'\','+(!x.is_active)+')">'+(x.is_active?'Masquer':'Afficher')+'</button> '
 +'<button onclick="supprimer(\''+x.id+'\')" style="color:red">Supprimer</button></div>').join('');
+}
+function modifier(id){
+let x=PRODUITS.find(p=>String(p.id)===String(id));
+if(!x)return;
+editId=id;deptManuel=true;
+document.getElementById('titreForm').textContent='Modifier : '+(x.name_fr||'');
+document.getElementById('nom').value=x.name_fr||'';
+document.getElementById('prix').value=x.price||'';
+document.getElementById('dept').value=x.department||'commerce';
+document.getElementById('etatDept').textContent='Département actuel : '+nomDept(x.department||'commerce');
+document.getElementById('img').value=x.image_url||'';
+document.getElementById('desc').value=x.description_fr||'';
+document.getElementById('etatPhoto').innerHTML=x.image_url?'<img src="'+x.image_url+'" style="width:140px;margin:6px 0">':'';
+document.getElementById('btnPublier').textContent='💾 Enregistrer les modifications';
+document.getElementById('btnAnnuler').style.display='inline-block';
+window.scrollTo(0,0);
 }
 async function changerDept(id,dept){
 let r=await fetch(SB+'?id=eq.'+id,{method:'PATCH',headers:entetes(),body:JSON.stringify({department:dept})});
@@ -96,7 +115,7 @@ etat.innerHTML='Photo envoyée ✅<br><img src="'+url+'" style="width:140px;marg
 }else etat.textContent='Erreur photo : '+await r.text();
 }
 async function publier(){
-detecterDept();
+if(!editId)detecterDept();
 let dept=document.getElementById('dept').value;
 let corps={name_fr:document.getElementById('nom').value.trim(),
 name_en:document.getElementById('nom').value.trim(),
@@ -108,6 +127,12 @@ currency:EXEMPLE.currency||'XOF',
 department:dept,
 category_id:null,is_active:true};
 if(!corps.name_fr){alert('Mets un nom');return}
+if(editId){
+let r=await fetch(SB+'?id=eq.'+editId,{method:'PATCH',headers:entetes(),body:JSON.stringify(corps)});
+if(r.ok){alert('Modifications enregistrées ✅');afficher()}
+else alert('Erreur : '+await r.text());
+return;
+}
 if(!confirm('Publier dans : '+nomDept(dept)+' ?'))return;
 let r=await fetch(SB,{method:'POST',headers:entetes(),body:JSON.stringify(corps)});
 if(r.ok){alert('Produit publié dans : '+nomDept(dept)+' ✅');afficher()}
