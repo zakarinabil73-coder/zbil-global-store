@@ -1,31 +1,72 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin ZBIL</title></head>
-<body style="font-family:sans-serif;padding:20px">
+<body style="font-family:sans-serif;padding:16px;max-width:600px;margin:auto">
 <h2>Admin ZBIL</h2>
-<input id="email" placeholder="Email" style="display:block;width:100%;padding:12px;margin:8px 0">
-<input id="mdp" type="password" placeholder="Mot de passe" style="display:block;width:100%;padding:12px;margin:8px 0">
+<div id="login">
+<input id="email" placeholder="Email" style="display:block;width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+<input id="mdp" type="password" placeholder="Mot de passe" style="display:block;width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
 <button id="btn" style="padding:12px 20px">Se connecter</button>
-<div id="zone" style="margin-top:20px;word-break:break-all"></div>
+</div>
+<div id="zone" style="margin-top:16px"></div>
 <script>
-let CLE='',SB='',BASE='',TOKEN='';
+let CLE='',SB='',BASE='',TOKEN='',EXEMPLE={};
 let z=document.getElementById('zone');
 fetch('index.html').then(r=>r.text()).then(t=>{
 CLE=(t.match(/CLE\s*=\s*['"]([^'"]+)/)||[])[1]||'';
 SB=(t.match(/SB\s*=\s*['"]([^'"]+)/)||[])[1]||'';
 BASE=SB?new URL(SB).origin:'';
-z.textContent='Prêt. Serveur: '+BASE;
-}).catch(e=>z.textContent='Erreur lecture index: '+e);
+z.textContent='Prêt, connecte-toi.';
+});
+function entetes(){return{apikey:CLE,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'}}
 document.getElementById('btn').onclick=async()=>{
-try{
-z.textContent='Connexion à '+BASE+' ...';
+z.textContent='Connexion...';
 let r=await fetch(BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('mdp').value})});
 let d=await r.json();
-if(!d.access_token){z.textContent='Refusé ('+r.status+'): '+JSON.stringify(d);return}
+if(!d.access_token){z.textContent='Refusé : '+JSON.stringify(d);return}
 TOKEN=d.access_token;
-let r2=await fetch(SB+'?select=*&limit=5',{headers:{apikey:CLE,Authorization:'Bearer '+TOKEN}});
-let p=await r2.json();
-z.innerHTML='<b>Connecté ✅</b><p>Champs : '+(p[0]?Object.keys(p[0]).join(', '):JSON.stringify(p))+'</p><ul>'+(Array.isArray(p)?p.map(x=>'<li>'+(x.nom||x.name||x.titre||x.id)+'</li>').join(''):'')+'</ul>';
-}catch(e){z.textContent='Bloqué: '+e.name+' - '+e.message}
+document.getElementById('login').style.display='none';
+afficher();
 };
+async function afficher(){
+let r=await fetch(SB+'?select=*&order=created_at.desc',{headers:entetes()});
+let p=await r.json();
+if(!Array.isArray(p)){z.textContent=JSON.stringify(p);return}
+EXEMPLE=p[0]||{};
+z.innerHTML='<h3>Publier un produit</h3>'
++'<input id="nom" placeholder="Nom du produit" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
++'<input id="prix" type="number" placeholder="Prix" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
++'<input id="img" placeholder="Lien image https://..." style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
++'<textarea id="desc" placeholder="Description" style="display:block;width:100%;padding:12px;margin:6px 0;box-sizing:border-box"></textarea>'
++'<button onclick="publier()" style="padding:12px 20px;background:#111;color:#fff;border:0">Publier</button>'
++'<h3>Produits ('+p.length+')</h3>'
++p.map(x=>'<div style="border:1px solid #ddd;padding:10px;margin:8px 0">'
++(x.image_url?'<img src="'+x.image_url+'" style="width:70px;height:70px;object-fit:cover">':'')
++'<div><b>'+(x.name_fr||'Sans nom')+'</b> : '+(x.price||0)+' '+(x.currency||'')+(x.is_active?'':' (masqué)')+'</div>'
++'<button onclick="basculer(\''+x.id+'\','+(!x.is_active)+')">'+(x.is_active?'Masquer':'Afficher')+'</button> '
++'<button onclick="supprimer(\''+x.id+'\')" style="color:red">Supprimer</button></div>').join('');
+}
+async function publier(){
+let corps={name_fr:document.getElementById('nom').value.trim(),
+name_en:document.getElementById('nom').value.trim(),
+price:Number(document.getElementById('prix').value)||0,
+image_url:document.getElementById('img').value.trim()||null,
+description_fr:document.getElementById('desc').value.trim()||null,
+description_en:document.getElementById('desc').value.trim()||null,
+currency:EXEMPLE.currency||'XOF',department:EXEMPLE.department||null,
+category_id:EXEMPLE.category_id||null,is_active:true};
+if(!corps.name_fr){alert('Mets un nom');return}
+let r=await fetch(SB,{method:'POST',headers:entetes(),body:JSON.stringify(corps)});
+if(r.ok){alert('Produit publié ✅');afficher()}
+else alert('Erreur : '+await r.text());
+}
+async function supprimer(id){
+if(!confirm('Supprimer ce produit ?'))return;
+let r=await fetch(SB+'?id=eq.'+id,{method:'DELETE',headers:entetes()});
+if(r.ok)afficher();else alert('Erreur : '+await r.text());
+}
+async function basculer(id,valeur){
+let r=await fetch(SB+'?id=eq.'+id,{method:'PATCH',headers:entetes(),body:JSON.stringify({is_active:valeur})});
+if(r.ok)afficher();else alert('Erreur : '+await r.text());
+}
 </script></body></html>
