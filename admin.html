@@ -8,19 +8,18 @@
 <button id="btn" style="padding:12px 20px">Se connecter</button>
 <div id="zone" style="margin-top:20px;word-break:break-all"></div>
 <script>
-let CLE='',SB='',TOKEN='';
+let CLE='',SB='',BASE='',TOKEN='';
 let z=document.getElementById('zone');
 fetch('index.html').then(r=>r.text()).then(t=>{
 CLE=(t.match(/CLE\s*=\s*['"]([^'"]+)/)||[])[1]||'';
 SB=(t.match(/SB\s*=\s*['"]([^'"]+)/)||[])[1]||'';
-z.textContent='Prêt. Clé: '+CLE.slice(0,12)+'... Adresse: '+SB;
+BASE=SB?new URL(SB).origin:'';
+z.textContent='Prêt. Serveur: '+BASE;
 }).catch(e=>z.textContent='Erreur lecture index: '+e);
 document.getElementById('btn').onclick=async()=>{
 try{
-z.textContent='Étape 1: envoi à Supabase...';
-let ctrl=new AbortController();setTimeout(()=>ctrl.abort(),15000);
-let r=await fetch('https://jcpstufhlgofbdeouo.supabase.co/auth/v1/token?grant_type=password',{method:'POST',signal:ctrl.signal,headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('mdp').value})});
-z.textContent='Étape 2: réponse reçue, code '+r.status;
+z.textContent='Connexion à '+BASE+' ...';
+let r=await fetch(BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('mdp').value})});
 let d=await r.json();
 if(!d.access_token){z.textContent='Refusé ('+r.status+'): '+JSON.stringify(d);return}
 TOKEN=d.access_token;
